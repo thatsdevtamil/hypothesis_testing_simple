@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hypothesis testing, the simple way</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;color:#1f1b3a;font:clamp(17px,1.7vw,24px)/1.5 "Trebuchet MS",Verdana,sans-serif}
+main{flex:1;overflow:hidden}#track{display:flex;height:100%;transition:transform .4s}
+section{min-width:100%;height:100%;overflow:auto;padding:5vh 8vw;background:linear-gradient(135deg,#fff0f6,#eef4ff)}
+section:nth-child(even){background:linear-gradient(135deg,#fff3bf,#e3fafc)}
+h1,h2{color:#7b2ff7;line-height:1.2;margin-top:0}
+.box{background:#fff;border-left:8px solid #f72585;border-radius:14px;padding:12px 20px;margin:12px 0;box-shadow:0 6px 18px #7b2ff722}
+button{font:inherit;background:#fff;border:2px solid #7b2ff7;border-radius:10px;padding:8px 18px;margin:4px;cursor:pointer}
+.main{background:linear-gradient(90deg,#7b2ff7,#f72585);color:#fff;border:0}
+#coins{font-size:1.5em;min-height:2em;letter-spacing:2px;word-break:break-all}
+.right{background:#b2f2bb}.wrong{background:#ffc9c9}
+footer{display:flex;justify-content:space-between;align-items:center;padding:8px 8vw}
+</style></head><body><main><div id="track">
+<section><h1>What is Hypothesis Testing?</h1><div class="box">A statistical method used to make decisions or draw conclusions about a <b>population</b> using <b>sample</b> data.</div><p>In simple words, it helps us check whether a claim is supported by the available data.</p></section>
+<section><h2>1. Real-world example</h2><div class="box">A company claims: “Our new teaching method improves students’ average test scores.”</div><p>Collect scores from students who used the new method and compare them with the previous average.</p><p>Is the improvement statistically significant, or could it have happened by random chance?</p></section>
+<section><h2>2. Two types of hypotheses</h2><div class="box"><b>Null hypothesis (H₀)</b><br>No significant difference or effect. It is the default assumption we test.<br><i>The new method does not improve average scores.</i></div><div class="box"><b>Alternative hypothesis (H₁)</b><br>There is a significant difference or effect. It is what we want evidence for.<br><i>The new method improves average scores.</i></div></section>
+<section><h2>3. Steps involved</h2><div class="box">1. <b>Define</b> H₀ and H₁</div><div class="box">2. <b>Set</b> the significance level α, usually 0.05</div><div class="box">3. <b>Collect</b> sample data</div><div class="box">4. <b>Test:</b> calculate the test statistic and p-value</div><div class="box">5. <b>Decide:</b> reject or fail to reject H₀</div></section>
+<section><h2>4. Significance level (α)</h2><p>The threshold we choose <b>before</b> the test.</p><div class="box">0.01 = 1%<br>0.05 = 5%<br>0.10 = 10%</div><p>α = 0.05 means accepting a 5% risk of rejecting a true null hypothesis.</p></section>
+<section><h2>What is a p-value?</h2>
+<div class="box">The p-value is the probability of getting a result at least as extreme as the one observed, <b>assuming the null hypothesis is true</b>.</div>
+<p><b>In simple words:</b> if nothing special is going on, how surprising is our data?</p>
+<div class="box">Small p-value: stronger evidence against H₀<br>Large p-value: weak evidence against H₀</div>
+<div class="box"><b>Example:</b> p = 0.03 means that if H₀ were true, a result this extreme or more would occur about 3% of the time.</div>
+<p>It is <b>not</b> the probability that H₀ is true.</p></section>
+<section><h2>5. Decision-making rule</h2><table class="box" style="border-spacing:14px 6px;text-align:left"><tr><td><b>Condition</b></td><td><b>Decision</b></td></tr><tr><td>p-value ≤ 0.05</td><td>Reject H₀</td></tr><tr><td>p-value &gt; 0.05</td><td>Fail to reject H₀</td></tr></table><div class="box">Failing to reject H₀ does not mean H₀ is true. We just lack sufficient evidence against it.</div></section>
+<section><h2>Try it with a fair coin</h2><button class="main" onclick="toss()">Toss 20 coins</button><button onclick="many()">Run 1000 experiments</button><p id="coins" aria-live="polite"></p><div class="box" id="res">A friend got 16 heads in 20 tosses. How often does a fair coin look that extreme?</div></section>
+<section><h2>6. Types of hypothesis tests</h2><table class="box" style="border-spacing:14px 6px;text-align:left"><tr><td><b>Test</b></td><td><b>Purpose</b></td></tr><tr><td>Z-test</td><td>Compare means when population SD is known, or in suitable large samples</td></tr><tr><td>T-test</td><td>Compare means when population SD is unknown</td></tr><tr><td>Chi-square</td><td>Test relationships between categorical variables</td></tr><tr><td>ANOVA</td><td>Compare means across three or more groups</td></tr></table></section>
+<section><h2>7. Classroom activity</h2><div class="box">A coaching institute claims students study an average of <b>5 hours</b> daily. Data from <b>50 students</b> shows an average of <b>5.8 hours</b>.</div><p>1. What is H₀?<br>2. What is H₁?<br>3. What significance level should we choose?<br>4. Which test could be appropriate?<br>5. If p = 0.03, what do we conclude at 5%?</p><details class="box"><summary><b>Show expected answers</b></summary>H₀: average study time = 5 hours<br>H₁: average study time ≠ 5 hours<br>α = 0.05<br>One-sample t-test (if population SD is unknown)<br>0.03 &lt; 0.05, so reject H₀</details></section>
+<section><h2>Quick check</h2><div id="quiz"></div></section>
+<section><h2>Key takeaway</h2><div class="box">Hypothesis testing helps us use sample data to evaluate claims about a population, rather than deciding on assumptions alone.</div></section>
+</div></main>
+<footer><button onclick="go(-1)">Back</button><span id="pos"></span><button class="main" onclick="go(1)">Next</button></footer>
+<script>
+const $=id=>document.getElementById(id);
+const flip=()=>Array.from({length:20},()=>Math.random()<.5);
+const ext=h=>h>=16||h<=4;
+function toss(){const c=flip(),h=c.filter(Boolean).length;$('coins').textContent=c.map(x=>x?'H':'T').join(' ');$('res').textContent=h+' heads. '+(ext(h)?'As extreme as our friend’s result.':'A normal result for a fair coin.')}
+function many(){let n=0;for(let i=0;i<1000;i++)if(ext(flip().filter(Boolean).length))n++;$('coins').textContent='';$('res').textContent=n+' of 1000 experiments were as extreme as 16 heads, about '+(n/10).toFixed(1)+'%.'}
+const qs=[['A new teaching method is tested. What is H₀?',['It makes no difference','It improves scores'],0],
+['p = 0.20 and α = 0.05. Decision?',['Reject H₀','Fail to reject H₀'],1],
+['A genuine email is marked as spam (H₀: genuine). Which error?',['Type I','Type II'],0]];
+let q=0,p=0;
+function ask(){const b=$('quiz');
+if(q==qs.length){b.innerHTML='<h3>Score: '+p+' / '+qs.length+'</h3><button onclick="q=p=0;ask()">Play again</button>';return}
+b.innerHTML='<p>'+qs[q][0]+'</p>'+qs[q][1].map(o=>'<button>'+o+'</button>').join('');
+const o=b.querySelectorAll('button');o.forEach((e,i)=>e.onclick=()=>{const a=qs[q][2];if(i==a)p++;else e.classList.add('wrong');o[a].classList.add('right');o.forEach(x=>x.disabled=true);
+const n=document.createElement('button');n.className='main';n.textContent='Next question';n.onclick=()=>{q++;ask()};b.appendChild(n)})}
+let cur=0;const S=document.querySelectorAll('section');
+function go(n){cur=Math.max(0,Math.min(S.length-1,cur+n));$('track').style.transform='translateX(-'+cur*100+'%)';S.forEach((s,i)=>s.inert=i!=cur);$('pos').textContent=(cur+1)+' / '+S.length}
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1)});
+ask();go(0);
+</script></body></html>
